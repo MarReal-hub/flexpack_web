@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX PACK</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background-color: #dbeed0;
+            color: #222;
+        }
+
+        header {
+            background-color: #3c2cb6;
+            color: white;
+            text-align: center;
+            padding: 4em 1em;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            background-color: #2f2294;
+            text-align: center;
+            padding: 1em;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin: 0 1.5em;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            color: #bfc3ff;
+        }
+
+        .section {
+            display: none;
+            padding: 3em 10%;
+        }
+
+        .active-section {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #3c2cb6;
+            border-bottom: 3px solid #3c2cb6;
+            display: inline-block;
+            margin-bottom: 1em;
+        }
+
+        ul {
+            list-style-type: square;
+            padding-left: 1.5em;
+        }
+
+        .order-box {
+            background-color: white;
+            padding: 2em;
+            border-radius: 10px;
+            border: 2px solid #3c2cb6;
+            margin-top: 1em;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8em;
+            margin-bottom: 1em;
+            border-radius: 6px;
+            border: 1px solid #999;
+        }
+        button.submit {
+            background-color: #3c2cb6;
+            color: white;
+            padding: 0.8em 1.2em;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        button.submit:hover {
+            background-color: #2c208e;
+        }
+
+        footer {
+            background-color: #3c2cb6;
+            color: white;
+            text-align: center;
+            padding: 1em 0;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>FLEX PACK</h1>
+        <p>Automation for a Smarter Packaging Future</p>
+    </header>
+
+    <nav>
+        <button class="tab active" data-target="about-section">About Us</button>
+        <button class="tab" data-target="order-section">Place an Order</button>
+        <button class="tab" data-target="team-section">Our Team</button>
+    </nav>
+
+    <!-- ABOUT US -->
+    <section id="about-section" class="section active-section">
+        <h2>About Us</h2>
+        <p>
+            <strong>Flex Pack</strong> is a company dedicated to the design, simulation, and automation of packaging and palletizing processes. 
+            Our goal is to create solutions that improve efficiency, safety, and adaptability in modern bottling and packaging environments.
+        </p>
+        <p>
+            We focus on integrating advanced robotics and control systems to handle complex production requirements efficiently, 
+            reducing manual workload and optimizing process times. Our flexible approach allows us to accommodate diverse 
+            product types and packaging formats to meet evolving market demands.
+        </p>
+
+        <h3 style="color:#3c2cb6;">Our Objectives</h3>
+        <ul>
+            <li>Increase productivity and product quality through automation.</li>
+            <li>Enhance worker safety and ergonomics by eliminating repetitive manual tasks.</li>
+            <li>Offer flexible solutions that allow mixed or single-flavor pallet configurations.</li>
+            <li>Ensure traceability, efficiency, and sustainability in every stage of production.</li>
+        </ul>
+
+        <h3 style="color:#3c2cb6;">Product Process</h3>
+        <p>
+            Our automated process begins with precise filling of each brik using controlled dispensing systems 
+            to ensure accuracy and consistent quality. Once filled, the products move through an automated grouping phase, 
+            where bottles are arranged into packs based on flavor and production plan.
+        </p>
+        <p>
+            Next, the system enters the packaging and shrink-wrapping stage, where the packs are sealed and prepared for 
+            palletizing. Finally, an industrial robot performs the palletization, organizing mixed or uniform flavor packs 
+            according to the client’s specifications. The process ensures minimal errors, optimized cycle times, and a safe working environment.
+        </p>
+    </section>
+
+    <!-- PLACE AN ORDER -->
+    <section id="order-section" class="section">
+        <h2>Place an Order</h2>
+        <div class="order-box">
+            <p>
+                Request your automated packaging batches here. Choose flavors, quantity, and packaging specifications.
+            </p>
+
+            <form>
+                <label>Name:</label>
+                <input type="text" placeholder="Your name" required>
+
+                <label>Flavor:</label>
+                <select required>
+                    <option value="strawberry">Strawberry</option>
+                    <option value="orange">Orange</option>
+                    <option value="mixed">Mixed</option>
+                </select>
+
+                <label>Quantity (packs):</label>
+                <input type="number" min="1" placeholder="Enter amount" required>
+
+                <label>Additional Notes:</label>
+                <textarea rows="4" placeholder="Add comments or special requests..."></textarea>
+
+                <button type="submit" class="submit">Submit Order</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- OUR TEAM -->
+    <section id="team-section" class="section">
+        <h2>Our Team</h2>
+        <ul>
+            <li>Alejandro Baños Hernández</li>
+            <li>Alfredo Gil Rodríguez</li>
+            <li>Alfredo Montes Gimeno</li>
+            <li>Mar Real Osca</li>
+        </ul>
+    </section>
+
+    <footer>
+        © 2026 FLEX PACK — Streamlining Packaging Automation
+    </footer>
+
+    <script>
+        const buttons = document.querySelectorAll('.tab');
+        const sections = document.querySelectorAll('.section');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Deactivate all buttons and sections
+                buttons.forEach(b => b.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active-section'));
+
+                // Activate the chosen one
+                button.classList.add('active');
+                const target = document.getElementById(button.dataset.target);
+                target.classList.add('active-section');
+            });
+        });
+    </script>
+
+</body>
+</html>
